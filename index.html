@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Otevřít v Obsidianu</title>
+<style>
+  :root { --bg: #f5f3fa; --fg: #1f1a2e; --muted: #6b6480; --accent: #7c3aed; --accent-fg: #fff; --line: #ddd6ee; --card: #fff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #17141f; --fg: #ece8f5; --muted: #a39cb8; --accent: #a78bfa; --accent-fg: #17141f; --line: #332c45; --card: #201b2b; color-scheme: dark; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, sans-serif; padding: 32px 16px; }
+  main { max-width: 34rem; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+  h1 { font-size: 1.35rem; margin: 0; }
+  p { margin: 0; color: var(--muted); font-size: .85rem; word-break: break-word; }
+  a { display: block; text-align: center; padding: 14px 16px; border-radius: 10px; background: var(--accent); color: var(--accent-fg); font-weight: 600; text-decoration: none; }
+  [hidden] { display: none; }
+  a.alt { background: var(--card); color: var(--fg); border: 1px solid var(--line); font-weight: 500; }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="name">V odkazu chybí cesta k poznámce</h1>
+  <p id="path"></p>
+  <a id="open" href="#" hidden>Otevřít v Obsidianu</a>
+  <a id="intent" class="alt" href="#" hidden>Otevřít přes Android</a>
+</main>
+<script>
+  // Odkaz: https://…/obsidian-hop/?v=<vault>#<cesta v trezoru bez .md>
+  // (cesta může přijít i jako ?p=, kdyby aplikace kotvu zahodila)
+  var q = new URLSearchParams(location.search);
+  var vault = q.get('v') || 'Second brain';
+  var path = decodeURIComponent(location.hash.slice(1)) || q.get('p') || '';
+  if (path) {
+    document.getElementById('name').textContent = path.split('/').pop();
+    document.getElementById('path').textContent = vault + ' / ' + path;
+    var args = 'vault=' + encodeURIComponent(vault) + '&file=' + encodeURIComponent(path);
+    var open = document.getElementById('open');
+    var intent = document.getElementById('intent');
+    open.href = 'obsidian://open?' + args;
+    intent.href = 'intent://open?' + args + '#Intent;scheme=obsidian;package=md.obsidian;end';
+    open.hidden = intent.hidden = false;
+    location.href = open.href;
+  }
+</script>
+</body>
+</html>
