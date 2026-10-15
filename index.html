@@ -29,13 +29,14 @@
 <script>
   // Odkaz: https://…/obsidian-hop/?v=<vault>#<cesta v trezoru bez .md>
   // (cesta může přijít i jako ?p=, kdyby aplikace kotvu zahodila)
+  // paneType=tab: otevřít v novém tabu, ne místo právě otevřené poznámky
   var q = new URLSearchParams(location.search);
   var vault = q.get('v') || 'Second brain';
   var path = decodeURIComponent(location.hash.slice(1)) || q.get('p') || '';
   if (path) {
     document.getElementById('name').textContent = path.split('/').pop();
     document.getElementById('path').textContent = vault + ' / ' + path;
-    var args = 'vault=' + encodeURIComponent(vault) + '&file=' + encodeURIComponent(path);
+    var args = 'vault=' + encodeURIComponent(vault) + '&file=' + encodeURIComponent(path) + '&paneType=tab';
     var open = document.getElementById('open');
     var intent = document.getElementById('intent');
     open.href = 'obsidian://open?' + args;
