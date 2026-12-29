@@ -25,11 +25,14 @@
   <p id="path"></p>
   <a id="open" href="#" hidden>Otevřít v Obsidianu</a>
   <a id="intent" class="alt" href="#" hidden>Otevřít přes Android</a>
+  <a id="core" class="alt" href="#" hidden>Otevřít bez doplňku Note hop</a>
 </main>
 <script>
   // Odkaz: https://…/obsidian-hop/?v=<vault>#<cesta v trezoru bez .md>
   // (cesta může přijít i jako ?p=, kdyby aplikace kotvu zahodila)
   // paneType=tab: otevřít v novém tabu, ne místo právě otevřené poznámky
+  // Akce hop = doplněk Note hop ve vaultu (.obsidian/plugins/note-hop): počká, až se trezor
+  // načte. Vestavěná akce open při studeném startu hlásí „File not found“.
   var q = new URLSearchParams(location.search);
   var vault = q.get('v') || 'Second brain';
   var path = decodeURIComponent(location.hash.slice(1)) || q.get('p') || '';
@@ -39,9 +42,11 @@
     var args = 'vault=' + encodeURIComponent(vault) + '&file=' + encodeURIComponent(path) + '&paneType=tab';
     var open = document.getElementById('open');
     var intent = document.getElementById('intent');
-    open.href = 'obsidian://open?' + args;
-    intent.href = 'intent://open?' + args + '#Intent;scheme=obsidian;package=md.obsidian;end';
-    open.hidden = intent.hidden = false;
+    var core = document.getElementById('core');
+    open.href = 'obsidian://hop?' + args;
+    intent.href = 'intent://hop?' + args + '#Intent;scheme=obsidian;package=md.obsidian;end';
+    core.href = 'obsidian://open?' + args;
+    open.hidden = intent.hidden = core.hidden = false;
     location.href = open.href;
   }
 </script>
